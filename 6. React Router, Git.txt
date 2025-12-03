@@ -13,3 +13,4 @@
 - Route add a page
 - on react we only have 1 html page while the other page was generated using react
 - react shortcut "index" = "path='/'", and since we have noting inside the route <Route>Here</Route> we can use self closing tag <Route />
+- <a> component reload the page to move to a different page (that is normal when using html because we have a lot of different page), in react we can use Link from react router to move to different page without reloading because we only use 1 html page
