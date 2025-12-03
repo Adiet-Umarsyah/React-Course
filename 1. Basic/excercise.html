@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Excercise 1</title>
+  </head>
+  <body>
+    <div class="con"></div>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      const btn = <button>Good Job</button>;
+      const name = "Adiet Umarsyah";
+      const price = 10;
+      const productCost = 10 + 8 * 2;
+      const shippingCost = 5;
+      console.log(productCost);
+      console.log(dayjs().format("MMMM D"));
+      const div = (
+        <div>
+          {btn} <p>My Name Is {name}</p>
+          <p>Cottons Sock</p>
+          <p>Price: ${price}</p>
+          <button>Add To Cart</button>
+          <p>Product cost: ${productCost}</p>
+          <p>Total cost: ${productCost + shippingCost}</p>
+          <p>Today is {dayjs().format("MMMM D")}</p>
+          <p>Current time: {dayjs().format("HH:mm:ss")}</p>
+        </div>
+      );
+
+      const container = document.querySelector(".con");
+      const root = ReactDOM.createRoot(container);
+      root.render(div);
+      setInterval(() => {
+        const paragraph = <p>Current time: {dayjs().format("HH:mm:ss")}</p>;
+        root.render(paragraph);
+      }, 1000);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chatbot Project</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      // component is another name for function
+      function ChatInput() {
+        return (
+          // in jsx you need to use a closing tag, ex:<input></input>. or a self closing tag, ex <input />
+          // this <></> is called a fragment, it function similar to dive in jsx, the different is that when called it didn't insert an extra div
+          <>
+            <input placeholder="Send a message to Chatbot" size="30" />
+            <button>Send</button>
+          </>
+        );
+      }
+
+      // if using prop it is written ChatMessage(props)
+      function ChatMessage({ message, sender }) {
+        // props is similar to group parameter in function or class, it is written similar to self. or this.
+
+        // const message = props.message;
+        // const sender = props.sender;
+        // const { message, sender } = props;
+
+        /*
+        if (sender === 'robot') {
+          return (
+            <div>
+              <img src="robot.png" width="50" />
+              {message}
+            </div>
+          );
+        }
+        */
+
+        return (
+          // this && is a guard operator in java, usualy written like this: value1 && value2. it means if value1 ist true do value2(it is a shortcut for if statement)
+          <div>
+            {sender === "robot" && <img src="robot.png" width="50" />}
+            {message}
+            {sender === "user" && <img src="user.png" width="50" />}
+          </div>
+        );
+      }
+
+      function App() {
+        return (
+          <>
+            <ChatInput />{" "}
+            {/* <ChatInput /> has a Similar Function To {ChatInput()}, also need to be closed, wether usung self closing or closing tag */}
+            <ChatMessage message="hello chatbot" sender="user" />
+            <ChatMessage message="Hello! How can I help you?" sender="robot" />
+            <ChatMessage message="can you get me todays date?" sender="user" />
+            <ChatMessage message="Today is September 27" sender="robot" />
+          </>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

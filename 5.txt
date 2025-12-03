@@ -1,0 +1,13 @@
+- to run the react file we need to install and run react vite using node js
+- command: npx create-vite@your_new_version (npx is a shortcut where the "x" stand for execute)
+-- when the vite run you need to name your project, chose your frame work (inthis case we use react) with your arrow keys and then press enter on your chosen framework, and for the variant, just chose "JavaScript"
+- node_modules are the folder where your dependencies are saved
+- src is the folder for your application
+- when using react you write your code in .jsx file not .js file
+- assets folder is for your image and such
+- public folder are folder that contain file that should be available to the public (can be accessed using url)
+- eslint highlight problem on the js code (but to use it you need to install the extension)
+- package-lock.json contain the version of the package, so that every time we du npm install it always has the same version (it is automatically updated by npm)
+- package.json contain the list of package the project use and a few other information of the project (automatically updated after running npm install)
+- vite.config.js contain vite configuration (what was used to run the project) 
+- vite was used for help building the project and creating a server for the project to run

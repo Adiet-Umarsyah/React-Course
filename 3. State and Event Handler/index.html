@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chatbot</title>
+  </head>
+  <body>
+    <!-- The React app will be rendered inside this div -->
+    <div class="js-container"></div>
+
+    <!-- Import a simplified React library -->
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <!-- Import a simplified React DOM library -->
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <!-- Import chatbot logic (Chatbot.getResponse) -->
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+
+    <!-- Babel allows JSX to work in the browser -->
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <!-- Start writing React JSX code -->
+    <script type="text/babel">
+      /* ---------------------------
+         ChatInput Component
+         Handles user input and sending messages
+      ---------------------------- */
+      function ChatInput({ chatMessages, setChatMessages }) {
+        // State to store what the user types
+        // React.useState() is used to convert a data into a state, in this case it is converting the string input into state
+        const [inputText, setInputText] = React.useState("");
+
+        // Updates inputText whenever user types
+        function saveInputText(event) {
+          setInputText(event.target.value); // event.target gave us the element that was change
+        }
+
+        // Sends user's message + gets chatbot's response
+        function sendMessage() {
+          // Add the user's new message to existing chat
+          const newChatMessages = [
+            // in react we should not modify the data directly, but create a copy and then modify the copy data.
+            ...chatMessages,
+            {
+              message: inputText,
+              sender: "user",
+              id: crypto.randomUUID(), // unique ID for each message
+            },
+          ];
+
+          // Update chat with the user's message
+          setChatMessages(newChatMessages);
+
+          // Ask the chatbot for a response
+          const response = Chatbot.getResponse(inputText);
+
+          // Add the chatbot's reply
+          setChatMessages([
+            ...newChatMessages,
+            {
+              message: response,
+              sender: "robot",
+              id: crypto.randomUUID(),
+            },
+          ]);
+
+          // Clear the input box
+          setInputText("");
+        }
+
+        // JSX returned to UI
+        return (
+          <>
+            {/* Input where user types a message */}
+            <input
+              placeholder="Send a message to Chatbot"
+              size="30"
+              onChange={saveInputText} // onChange is an event that run everytime the element is changed, in this case is the input (typed)
+              value={inputText}
+            />
+
+            {/* Event Handler: Run A function when interacting with the website */}
+            {/* Button to send the message the "onClick" is known as event and the function it run (senMessage) is known as event handler */}
+            {/* event always start with "on" and using a camelcase, while the event handler never use a bracket "()" so that it wont run before the event is running or the button is pressed */}
+            <button onClick={sendMessage}>Send</button>
+          </>
+        );
+      }
+
+      /* ---------------------------
+         ChatMessage Component
+         Displays a single chat message
+      ---------------------------- */
+      function ChatMessage({ message, sender }) {
+        return (
+          <div>
+            {/* Show robot image if message is from robot */}
+            {sender === "robot" && <img src="robot.png" width="50" />}
+
+            {/* The actual message text */}
+            {message}
+
+            {/* Show user image if message is from user */}
+            {sender === "user" && <img src="user.png" width="50" />}
+          </div>
+        );
+      }
+
+      /* ---------------------------
+         ChatMessages Component
+         Loops through all messages and renders them
+      ---------------------------- */
+      function ChatMessages({ chatMessages }) {
+        return (
+          <>
+            {/* Loop through messages and display each one, to use map you need a function */}
+            {chatMessages.map((chatMessage) => {
+              return (
+                <ChatMessage
+                  message={chatMessage.message}
+                  sender={chatMessage.sender}
+                  key={chatMessage.id} // helps React track items
+                />
+              );
+            })}
+          </>
+        );
+      }
+
+      /* ---------------------------
+         App Component (Main)
+         Holds all state and renders UI
+      ---------------------------- */
+      function App() {
+        // useState stores the messages in chat
+        // state: data that is connected to the html, when we update this data it will update the html.
+        const [chatMessages, setChatMessages] = React.useState([
+          // React.useState() is used to convert a data into a state, in this case it is converting the array into state
+          // chatMessages is the initial value that exist in the array (array[0])
+          // setChatMessages is the function that change rhe value of the state array (array[1]), it's naming convention start with set
+          // in react we can't change the data directly, but to use the set function, because if we change it directly the html won't update with the new data
+          // Default example messages
+          {
+            message: "hello chatbot",
+            sender: "user",
+            id: "id1", // this id is a value that was used on "key" component, a unique component that help react track changes between an array of components
+          },
+          {
+            message: "Hello! How can I help you?",
+            sender: "robot",
+            id: "id2",
+          },
+          {
+            message: "can you get me todays date?",
+            sender: "user",
+            id: "id3",
+          },
+          {
+            message: "Today is September 27",
+            sender: "robot",
+            id: "id4",
+          },
+        ]);
+
+        return (
+          <>
+            {/* Input box + Send button */}
+            <ChatInput
+              chatMessages={chatMessages}
+              setChatMessages={setChatMessages}
+            />
+
+            {/* Render the list of messages */}
+            <ChatMessages chatMessages={chatMessages} />
+          </>
+        );
+      }
+
+      /* ----------------------------
+         Mount the React App
+      ----------------------------- */
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

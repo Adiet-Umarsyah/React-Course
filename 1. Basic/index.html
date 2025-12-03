@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Course (basic) - 1</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <!-- Using The SuperSimpleDev Instead An Official React Link Is So That The Course Is Easier To Control By The Teacher (SuperSimpleDev) -->
+
+    <!-- Load the React External Library (2 File). There 2 File For React Is Because React Is On Both Web And Mobile App -->
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <!-- react.js Is A File For Both App(Shared Feature) -->
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <!-- react-dom.js Is A Web Specific Feature (for Mobile App It IS react native) -->
+
+    <!-- babel Is A Javascript Compiler(It Translate Other Language Into A Javascript) -->
+    <!-- we need to use babel because react use an enhance version of javacript (JSX) instead of normal javascript -->
+    <!-- JSX is different because you can write html code in it not like a norma javascript -->
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      const button = <button>Hello</button>;
+      const paragraph = <p>Paragraph Of Text</p>;
+
+      const div = (
+        <div>
+          <button>Hello</button>
+          <p>This IS The Second Paragraph, the js code = {2 + 2}</p>
+        </div>
+      );
+
+      const container = document.querySelector(".js-container");
+      // Setting Up React By Giving It The HTML Element(container).
+      //ReactDOM.createRoot(container).render("Welcome To React Course"); // .render = Display Something
+      // ReactDOM.createRoot(container).render(button);
+      // ReactDOM.createRoot(container).render(paragraph);
+      ReactDOM.createRoot(container).render(div);
+    </script>
+  </body>
+</html>
