@@ -4,3 +4,4 @@
 - to save the change add the message on the top and then click commit to save (also do this in the beginning of the project as a start)
 - .gitignore file tells git what file to ignore
 - in real world we often do work on an existing project, not beginning a project (example)
+- the reason why the image filder was put inside the public folder and not the asset folder os because on the code the image source was written like this "images/image_name.jpg" and was not imported, and on vite this mean it will search the image file inside the public folder as default instead any other folder
