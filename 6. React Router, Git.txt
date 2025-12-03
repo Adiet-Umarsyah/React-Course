@@ -1,4 +1,6 @@
 - git is a tool that track changes in your code
 - to enable git on the project go to the source control tab on your vscode anf click the initialize repository (install the gir first)
 - it will crete a repository call .git that track the change on your project inside the project folder
-- to save the change add the message on the top and then click commit to save (also do this in the begingging of the project as a start)
+- to save the change add the message on the top and then click commit to save (also do this in the beginning of the project as a start)
+- .gitignore file tells git what file to ignore
+- in real world we often do work on an existing project, not beginning a project (example)
