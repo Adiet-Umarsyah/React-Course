@@ -5,3 +5,11 @@
 - .gitignore file tells git what file to ignore
 - in real world we often do work on an existing project, not beginning a project (example)
 - the reason why the image filder was put inside the public folder and not the asset folder os because on the code the image source was written like this "images/image_name.jpg" and was not imported, and on vite this mean it will search the image file inside the public folder as default instead any other folder
+- routing allow rect to create multiple page on a different url
+- to use routing in react install the react-router package first
+- to use react router we need to load it when we run the app (in this case using the BrowseRouter on the main.jsx)
+- and then we need to create a route on our App.jsx
+- Routes is all the page in our app
+- Route add a page
+- on react we only have 1 html page while the other page was generated using react
+- react shortcut "index" = "path='/'", and since we have noting inside the route <Route>Here</Route> we can use self closing tag <Route />
