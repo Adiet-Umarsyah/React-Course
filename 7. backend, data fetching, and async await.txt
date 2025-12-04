@@ -1,2 +1,4 @@
 - to avoid duplicating the same code for the product on the homepage, we can save the product inside a javascript object on a seperate .js file. and then called in the page using the .map function, this will reduce the size and complexity of the code.
 - you can alter the object file to update, add or delete the product without deleting the wrong code line
+- backend is another computer or place that was used to save the data, it also can be function to share the data between computer
+- in this project we use another project as the backend, and this project as the frontend.
