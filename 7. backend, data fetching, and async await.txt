@@ -1,0 +1,2 @@
+- to avoid duplicating the same code for the product on the homepage, we can save the product inside a javascript object on a seperate .js file. and then called in the page using the .map function, this will reduce the size and complexity of the code.
+- you can alter the object file to update, add or delete the product without deleting the wrong code line
