@@ -7,3 +7,5 @@
 - because fetch is a promise wecan use .then() function to wait for the response and then use .json function on the response to get the data on the response
 - because the .json function is also a promise we need to use another .then
 - backend and frontend can be from the same computer
+- axios is a package that for data fetching that is more cleaner than the built in fetch
+- using axios you can immediately get the data from the response
