@@ -1,12 +1,13 @@
 import "./HomePage.css";
 import axios from "axios";
 import { Headers } from "../components/Headers";
+import { formatMoney } from "../utils/money";
 // import { products } from "../data/products";
 import { useEffect, useState } from "react";
 
-export function HomePage() {
+export function HomePage({ cart }) {
   const [products, setProducts] = useState([]);
-  const [cart, setCart] = useState([]);
+
   useEffect(() => {
     // fetch is a built in function to call data
     // fetch("http://localhost:3000/api/products")
@@ -20,9 +21,6 @@ export function HomePage() {
       setProducts(response.data);
     });
     // taking the cart items data
-    axios.get("/api/cart-items").then((response) => {
-      setCart(response.data);
-    });
   }, []); //using dependency array we can control how many times the useEffect run
   return (
     <>
@@ -55,7 +53,7 @@ export function HomePage() {
                 </div>
 
                 <div className="product-price">
-                  ${(product.priceCents / 100).toFixed(2)}
+                  {formatMoney(product.priceCents)}
                 </div>
 
                 <div className="product-quantity-container">
