@@ -3,6 +3,14 @@ import { Headers } from "../components/Headers";
 import { products } from "../data/products";
 
 export function HomePage() {
+  // fetch is a built in function to call data
+  fetch("http://localhost:3000/api/products")
+    .then((response) => {
+      return response.json();
+    })
+    .then((data) => {
+      console.log(data);
+    });
   return (
     <>
       <title>Ecommerce Project</title>
