@@ -1,20 +1,24 @@
 import "./HomePage.css";
 import axios from "axios";
 import { Headers } from "../components/Headers";
-import { products } from "../data/products";
+// import { products } from "../data/products";
+import { useEffect, useState } from "react";
 
 export function HomePage() {
-  // fetch is a built in function to call data
-  // fetch("http://localhost:3000/api/products")
-  //   .then((response) => {
-  //     return response.json();
-  //   })
-  //   .then((data) => {
-  //     console.log(data);
-  //   });
-  axios.get("http://localhost:3000/api/products").then((response) => {
-    response.data;
-  });
+  const [products, setProducts] = useState([]);
+  useEffect(() => {
+    // fetch is a built in function to call data
+    // fetch("http://localhost:3000/api/products")
+    //   .then((response) => {
+    //     return response.json();
+    //   })
+    //   .then((data) => {
+    //     console.log(data);
+    //   });
+    axios.get("http://localhost:3000/api/products").then((response) => {
+      setProducts(response.data);
+    });
+  }, []); //using dependency array we can control how many times the useEffect run
   return (
     <>
       <title>Ecommerce Project</title>
