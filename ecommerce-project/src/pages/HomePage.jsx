@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 
 export function HomePage() {
   const [products, setProducts] = useState([]);
+  const [cart, setCart] = useState([]);
   useEffect(() => {
     // fetch is a built in function to call data
     // fetch("http://localhost:3000/api/products")
@@ -18,11 +19,15 @@ export function HomePage() {
     axios.get("http://localhost:3000/api/products").then((response) => {
       setProducts(response.data);
     });
+    // taking the cart items data
+    axios.get("http://localhost:3000/api/cart-items").then((response) => {
+      setCart(response.data);
+    });
   }, []); //using dependency array we can control how many times the useEffect run
   return (
     <>
       <title>Ecommerce Project</title>
-      <Headers />
+      <Headers cart={cart} />
 
       <div className="home-page">
         <div className="products-grid">
