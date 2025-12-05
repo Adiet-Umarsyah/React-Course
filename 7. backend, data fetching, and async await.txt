@@ -10,3 +10,5 @@
 - axios is a package that for data fetching that is more cleaner than the built in fetch
 - using axios you can immediately get the data from the response
 - using useEffect and useState to use the data in the project
+- async await let an asynchronous function like promise run and written like a normal code
+- when using async await inside useEffect we need to create a new function and run it

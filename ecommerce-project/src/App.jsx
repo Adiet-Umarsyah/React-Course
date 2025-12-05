@@ -1,6 +1,6 @@
-import { HomePage } from "./pages/HomePage";
-import { CheckOutPage } from "./pages/CheckoutPage";
-import { OrdersPage } from "./pages/OrdersPage";
+import { HomePage } from "./pages/home/HomePage";
+import { CheckOutPage } from "./pages/checkout/CheckoutPage";
+import { OrdersPage } from "./pages/orders/OrdersPage";
 import { Routes, Route } from "react-router";
 import { useEffect, useState } from "react";
 import axios from "axios";
@@ -9,10 +9,17 @@ import "./App.css";
 function App() {
   const [cart, setCart] = useState([]);
   useEffect(() => {
-    axios.get("/api/cart-items?expand=product").then((response) => {
+    const getCartItems = async () => {
+      const response = await axios.get("/api/cart-items?expand=product");
       setCart(response.data);
-    });
+    };
+    getCartItems();
   }, []);
+  // useEffect(() => {
+  //   axios.get("/api/cart-items?expand=product").then((response) => {
+  //     setCart(response.data);
+  //   });
+  // }, []);
 
   return (
     <Routes>

@@ -1,9 +1,9 @@
 import "./OrdersPage.css";
-import { Headers } from "../components/Headers";
+import { Headers } from "../../components/Headers";
 import { useEffect, useState, Fragment } from "react";
 import axios from "axios";
 import dayjs from "dayjs";
-import { formatMoney } from "../utils/money";
+import { formatMoney } from "../../utils/money";
 
 export function OrdersPage({ cart }) {
   const [orders, setOrders] = useState([]);
