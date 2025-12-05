@@ -6,7 +6,7 @@ import { OrderSummary } from "./OrderSummary";
 import { useEffect, useState } from "react";
 import axios from "axios";
 
-export function CheckOutPage({ cart }) {
+export function CheckOutPage({ cart, loadCart }) {
   const [deliveryOptions, setdeliveryOption] = useState([]);
   const [paymentSummary, setPaymentSummary] = useState(null);
   useEffect(() => {
@@ -18,7 +18,7 @@ export function CheckOutPage({ cart }) {
     axios.get("/api/payment-summary").then((response) => {
       setPaymentSummary(response.data);
     });
-  }, []);
+  }, [cart]); // this mean everityme the data inside the cart change it re run the useEffect
   return (
     <>
       <title>Checkout</title>
@@ -28,7 +28,11 @@ export function CheckOutPage({ cart }) {
         <div className="page-title">Review your order</div>
 
         <div className="checkout-grid">
-          <OrderSummary cart={cart} deliveryOptions={deliveryOptions} />
+          <OrderSummary
+            cart={cart}
+            deliveryOptions={deliveryOptions}
+            loadCart={loadCart}
+          />
 
           <PaymentSummary paymentSummary={paymentSummary} />
         </div>

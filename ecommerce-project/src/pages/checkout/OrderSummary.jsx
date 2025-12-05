@@ -1,7 +1,8 @@
 import dayjs from "dayjs";
 import { formatMoney } from "../../utils/money";
+import axios from "axios";
 
-export function OrderSummary({ cart, deliveryOptions }) {
+export function OrderSummary({ cart, deliveryOptions, loadCart }) {
   return (
     <div className="order-summary">
       {deliveryOptions.length > 0 &&
@@ -56,13 +57,24 @@ export function OrderSummary({ cart, deliveryOptions }) {
                         deliveryOption.priceCents
                       )} - Shipping`;
                     }
+                    const updateDeliveryDate = async () => {
+                      await axios.put(`/api/cart-items/${cartItem.productId}`, {
+                        deliveryOptionId: deliveryOption.id,
+                      });
+                      await loadCart();
+                    };
                     return (
-                      <div key={deliveryOption.id} className="delivery-option">
+                      <div
+                        key={deliveryOption.id}
+                        className="delivery-option"
+                        onClick={updateDeliveryDate}
+                      >
                         <input
                           type="radio"
                           checked={
                             deliveryOption.id === cartItem.deliveryOptionId
                           }
+                          onChange={() => {}} // use empty function because we already use onclick function above, this is just to remove error on console
                           className="delivery-option-input"
                           name={`delivery-option-${cartItem.productId}`}
                         />

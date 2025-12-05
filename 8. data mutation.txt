@@ -1,2 +1,4 @@
 - data mutation = updating the backend data(turning the project into dynamic)
 - axios.post() create data in the backend
+- when manipulatubg data from the backend the request send 2 data, the request type and the url
+- in axios this can be seen from the different function, .get for fetching data and .post for creating data
