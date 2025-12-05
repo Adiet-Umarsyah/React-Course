@@ -1,0 +1,7 @@
+- automated test is  acode that can be used to test a project or function automatically
+- in this project we will use a package called vitest
+- there are a different type of automated test, ex: unit test
+- unit test are automated test for a unit or 1 piece of code
+- you usually put the test code on the same folder of the tested code and the naming end with .test.js
+- to run the test we run the npx vitest command
+- best practice to group a test to a function on a test suit (using describe() function from vitest) even if it only one function that being tested.
