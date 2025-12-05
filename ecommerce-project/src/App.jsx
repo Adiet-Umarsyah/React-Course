@@ -8,12 +8,19 @@ import "./App.css";
 
 function App() {
   const [cart, setCart] = useState([]);
+
+  // to be shareable across code it must be outside of use effect
+  const loadCart = async () => {
+    const response = await axios.get("/api/cart-items?expand=product");
+    setCart(response.data);
+  };
+
   useEffect(() => {
-    const getCartItems = async () => {
-      const response = await axios.get("/api/cart-items?expand=product");
-      setCart(response.data);
-    };
-    getCartItems();
+    // const loadCart = async () => {
+    //   const response = await axios.get("/api/cart-items?expand=product");
+    //   setCart(response.data);
+    // };
+    loadCart();
   }, []);
   // useEffect(() => {
   //   axios.get("/api/cart-items?expand=product").then((response) => {
@@ -23,7 +30,7 @@ function App() {
 
   return (
     <Routes>
-      <Route index element={<HomePage cart={cart} />} />
+      <Route index element={<HomePage cart={cart} loadCart={loadCart} />} />
       <Route path="checkout" element={<CheckOutPage cart={cart} />} />
       <Route path="orders" element={<OrdersPage cart={cart} />} />
     </Routes>

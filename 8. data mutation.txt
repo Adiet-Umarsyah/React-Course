@@ -1,0 +1,2 @@
+- data mutation = updating the backend data(turning the project into dynamic)
+- axios.post() create data in the backend
