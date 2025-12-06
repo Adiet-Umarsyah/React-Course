@@ -1,7 +1,13 @@
 - automated test is  acode that can be used to test a project or function automatically
 - in this project we will use a package called vitest
-- there are a different type of automated test, ex: unit test
+- there are a different type of automated test, ex: unit test, integration test
 - unit test are automated test for a unit or 1 piece of code
 - you usually put the test code on the same folder of the tested code and the naming end with .test.js
 - to run the test we run the npx vitest command
 - best practice to group a test to a function on a test suit (using describe() function from vitest) even if it only one function that being tested.
+- integration test = automated test that test multiple uit of code that are working together
+- when testing a function, we run the function and then see the result
+- when testing a component we render the component and then check the result
+- to test a component we also need to install these library: npm install --save-dev @testing-library/react@16.3.0 @testing-library/jest-dom@6.6.3 @testing-library/user-event@14.6.1 jsdom@26.1.0
+- and then create a vitest.config.js and setupTest.js file
+in test w should not contact our real backend, because the backend might not be available or it might update the real data
