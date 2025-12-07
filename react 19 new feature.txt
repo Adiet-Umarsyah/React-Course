@@ -1,0 +1,4 @@
+- you can use react compiler to optimize your con upon build and run
+- first you need to install the react compiler
+- then modify the vite.config.js file to use the react compiler (npm install --save-dev babel-plugin-react-compiler@rc) see if it already been updated and changed
+- then you can install react developer ectension on google to see if it work
