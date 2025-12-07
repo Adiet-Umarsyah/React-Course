@@ -2,3 +2,14 @@
 - first you need to install the react compiler
 - then modify the vite.config.js file to use the react compiler (npm install --save-dev babel-plugin-react-compiler@rc) see if it already been updated and changed
 - then you can install react developer ectension on google to see if it work
+- in the new react you can use typescript (.tsx and .ts) instaed of javascript (.jsx and .js)
+- typescript = javascript with extra feature
+- using typescript you can give type to variable, so that the code know what type of variable you use and can give you the corresponding function to that type.
+(ex:
+javascript:
+const message = "hello";
+typescript:
+const message: string = "hello";)
+- this way when we type "message." it will give all the function related to string
+- and if i use a function not related to string, it will give an error, this is called type checking which javascript didn't have
+- typescript also has type inference, which mean typescript can figure out what type the variable is automatically
